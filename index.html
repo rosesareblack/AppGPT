@@ -1,0 +1,220 @@
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.28.0",
+    "clsx": "https://aistudiocdn.com/clsx@^2.1.1",
+    "class-variance-authority": "https://aistudiocdn.com/class-variance-authority@^0.7.1",
+    "react-syntax-highlighter": "https://aistudiocdn.com/react-syntax-highlighter@^16.1.0",
+    "react-syntax-highlighter/": "https://aistudiocdn.com/react-syntax-highlighter@^16.1.0/",
+    "tailwind-merge": "https://aistudiocdn.com/tailwind-merge@^3.3.1",
+    "https://esm.sh/react-markdown@9": "https://aistudiocdn.com/react-markdown@^9.0.1",
+    "https://esm.sh/remark-gfm@4": "https://aistudiocdn.com/remark-gfm@^4.0.0",
+    "uuid": "https://aistudiocdn.com/uuid@^13.0.0"
+  }
+}
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrismUI AI Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+        
+        @keyframes meteor {
+            0% {
+                transform: rotate(215deg) translateX(0);
+                opacity: 1;
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                transform: rotate(215deg) translateX(-500px);
+                opacity: 0;
+            }
+        }
+        .animate-meteor-effect {
+            animation: meteor 5s linear infinite;
+        }
+
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in {
+            animation: fade-in 0.3s ease-out forwards;
+        }
+
+        @keyframes overlay-fade-in {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .animate-overlay-fade-in {
+            animation: overlay-fade-in 0.3s ease-out forwards;
+        }
+
+
+        :root {
+            --background: oklch(1.0000 0 0);
+            --foreground: oklch(0.1884 0.0128 248.5103);
+            --card: oklch(0.9784 0.0011 197.1387);
+            --card-foreground: oklch(0.1884 0.0128 248.5103);
+            --popover: oklch(1.0000 0 0);
+            --popover-foreground: oklch(0.1884 0.0128 248.5103);
+            --primary: oklch(0.6723 0.1606 244.9955);
+            --primary-foreground: oklch(1.0000 0 0);
+            --secondary: oklch(0.1884 0.0128 248.5103);
+            --secondary-foreground: oklch(1.0000 0 0);
+            --muted: oklch(0.9222 0.0013 286.3737);
+            --muted-foreground: oklch(0.45 0.0128 248.51);
+            --accent: oklch(0.9392 0.0166 250.8453);
+            --accent-foreground: oklch(0.6723 0.1606 244.9955);
+            --destructive: oklch(0.6188 0.2376 25.7658);
+            --destructive-foreground: oklch(1.0000 0 0);
+            --border: oklch(0.9317 0.0118 231.6594);
+            --input: oklch(0.9809 0.0025 228.7836);
+            --ring: oklch(0.6818 0.1584 243.3540);
+            --radius: 1.3rem;
+            --sidebar: oklch(0.9784 0.0011 197.1387);
+            --sidebar-foreground: oklch(0.1884 0.0128 248.5103);
+            --sidebar-border: oklch(0.9271 0.0101 238.5177);
+        }
+
+        .dark {
+            --background: oklch(0.15 0.008 274.53);
+            --foreground: oklch(0.9328 0.0025 228.7857);
+            --card: oklch(0.2097 0.0080 274.5332);
+            --card-foreground: oklch(0.8853 0 0);
+            --popover: oklch(0.15 0.008 274.53);
+            --popover-foreground: oklch(0.9328 0.0025 228.7857);
+            --primary: oklch(0.6692 0.1607 245.0110);
+            --primary-foreground: oklch(1.0000 0 0);
+            --secondary: oklch(0.9622 0.0035 219.5331);
+            --secondary-foreground: oklch(0.1884 0.0128 248.5103);
+            --muted: oklch(0.2090 0 0);
+            --muted-foreground: oklch(0.5637 0.0078 247.9662);
+            --accent: oklch(0.25 0.0331 242.5459);
+            --accent-foreground: oklch(0.6692 0.1607 245.0110);
+            --destructive: oklch(0.6188 0.2376 25.7658);
+            --destructive-foreground: oklch(1.0000 0 0);
+            --border: oklch(0.2674 0.0047 248.0045);
+            --input: oklch(0.3020 0.0288 244.8244);
+            --ring: oklch(0.6818 0.1584 243.3540);
+            --radius: 1.3rem;
+            --sidebar: oklch(0.2097 0.0080 274.5332);
+            --sidebar-foreground: oklch(0.8853 0 0);
+            --sidebar-border: oklch(0.3795 0.0220 240.5943);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                    },
+                     typography: ({ theme }) => ({
+                        invert: {
+                           css: {
+                               '--tw-prose-body': 'var(--card-foreground)',
+                               '--tw-prose-headings': 'var(--foreground)',
+                               '--tw-prose-lead': 'var(--muted-foreground)',
+                               '--tw-prose-links': 'var(--primary)',
+                               '--tw-prose-bold': 'var(--foreground)',
+                               '--tw-prose-counters': 'var(--muted-foreground)',
+                               '--tw-prose-bullets': 'var(--border)',
+                               '--tw-prose-hr': 'var(--border)',
+                               '--tw-prose-quotes': 'var(--foreground)',
+                               '--tw-prose-quote-borders': 'var(--border)',
+                               '--tw-prose-captions': 'var(--muted-foreground)',
+                               '--tw-prose-code': 'var(--foreground)',
+                               '--tw-prose-pre-code': 'var(--foreground)',
+                               '--tw-prose-pre-bg': 'var(--background)',
+                               '--tw-prose-th-borders': 'var(--border)',
+                               '--tw-prose-td-borders': 'var(--border)',
+                           },
+                        },
+                    }),
+                    colors: {
+                        border: 'var(--border)',
+                        input: 'var(--input)',
+                        ring: 'var(--ring)',
+                        background: 'var(--background)',
+                        foreground: 'var(--foreground)',
+                        primary: {
+                            DEFAULT: 'var(--primary)',
+                            foreground: 'var(--primary-foreground)',
+                        },
+                        secondary: {
+                            DEFAULT: 'var(--secondary)',
+                            foreground: 'var(--secondary-foreground)',
+                        },
+                        destructive: {
+                            DEFAULT: 'var(--destructive)',
+                            foreground: 'var(--destructive-foreground)',
+                        },
+                        muted: {
+                            DEFAULT: 'var(--muted)',
+                            foreground: 'var(--muted-foreground)',
+                        },
+                        accent: {
+                            DEFAULT: 'var(--accent)',
+                            foreground: 'var(--accent-foreground)',
+                        },
+                        popover: {
+                            DEFAULT: 'var(--popover)',
+                            foreground: 'var(--popover-foreground)',
+                        },
+                        card: {
+                            DEFAULT: 'var(--card)',
+                            foreground: 'var(--card-foreground)',
+                        },
+                        sidebar: {
+                            DEFAULT: 'var(--sidebar)',
+                            foreground: 'var(--sidebar-foreground)',
+                            border: 'var(--sidebar-border)',
+                        },
+                    },
+                    borderRadius: {
+                        lg: "var(--radius)",
+                        md: "calc(var(--radius) - 2px)",
+                        sm: "calc(var(--radius) - 4px)",
+                    },
+                    height: {
+                        '13.75': '3.4375rem', // 55px
+                        '250': '62.5rem', // 1000px
+                    },
+                    minHeight: {
+                        '67': '16.75rem', // 268px
+                    }
+                },
+            },
+            plugins: [
+                require('@tailwindcss/typography'),
+            ]
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+</head>
+<body class="dark bg-background text-foreground">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
